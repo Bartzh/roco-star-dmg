@@ -2383,6 +2383,8 @@ function renderSpiritArea(side, opts) {
   } else {
     renderSpiritCard(side, opts);
   }
+  // 面板重渲染时同步中心交换按钮的可用态（两侧都已选 → 显示）
+  _syncSwapBtn();
 }
 
 function renderSpiritPicker(side, opts) {
@@ -2682,6 +2684,27 @@ function selectSpirit(side, id) {
   // 选择精灵 = 退出选择器：重置按钮 → 星标按钮（与 exitSpiritPicker 同款 220ms 过渡）
   _swapLabelAction(side, false);
   calculateDamage();
+}
+
+// 交换双方精灵：不交换任何配置，等同于双方各自重新选择对方的精灵——
+// selectSpirit 会按 (精灵, 该侧) 加载各自的记忆配置（无记忆则用该侧默认值），
+// 技能也随新精灵的技能池重新解析。
+function swapSpirits() {
+  const attackerId = state.attacker && state.attacker.id;
+  const defenderId = state.defender && state.defender.id;
+  if (!attackerId || !defenderId) return;
+  // 顺序无关：两侧配置各自从独立存档读取
+  selectSpirit('attacker', defenderId);
+  selectSpirit('defender', attackerId);
+}
+
+// 中心交换按钮：未选齐双方时隐藏但保留占位（宽松布局不跳动），并禁用。
+function _syncSwapBtn() {
+  const btn = document.getElementById('seal-swap-btn');
+  if (!btn) return;
+  const ready = !!(state.attacker && state.defender);
+  btn.classList.toggle('is-hidden', !ready);
+  btn.disabled = !ready;
 }
 
 // ============================================================

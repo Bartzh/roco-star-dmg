@@ -149,6 +149,20 @@
 
     <section class="seal-container" aria-label="星陨印记控制与伤害结果" data-i18n-attr="aria-label:seal.aria">
       <div class="seal-section seal-top">
+        <!-- 交换双方精灵按钮：放在 seal-top 内部顶端（星陨层数标签上方），
+             其高度只挤占 seal-top 自身的弹性空白，不影响 seal-middle / result-bottom。
+             未选齐双方时加 .is-hidden（占位不可见）+ disabled，避免星陨区高度跳动。 -->
+        <button type="button" class="seal-swap-btn is-hidden" id="seal-swap-btn" disabled
+                title="交换双方精灵" aria-label="交换双方精灵（不交换配置）"
+                data-i18n-attr="title:seal.swap.title;aria-label:seal.swap.aria"
+                onclick="swapSpirits()">
+          <svg class="swap-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M4 8h13"></path>
+            <path d="M14 5l3 3-3 3"></path>
+            <path d="M20 16H7"></path>
+            <path d="M10 13l-3 3 3 3"></path>
+          </svg>
+        </button>
         <h2 class="seal-label" data-i18n="seal.label">星陨层数</h2>
         <div class="seal-wrapper" id="seal-wrapper" aria-hidden="true">
           <canvas id="particle-canvas" width="280" height="280"></canvas>
