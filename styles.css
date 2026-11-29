@@ -2328,6 +2328,18 @@ body.challenge-running.challenge-answered .challenge-answer-result { display: fl
     display: none !important;    /* !important 覆盖 challenge-running 的 display:flex */
   }
   .seal-label { margin-bottom: 36px; }
+  /* 移动端：交换按钮脱离文档流，不参与 .seal-container 的垂直居中计算，
+     星陨圆盘与滑条保持"没有该按钮时"的位置。
+     按钮悬浮在星陨层数标签上方，不占位、不挤压布局。 */
+  .seal-top { position: relative; }
+  .seal-swap-btn {
+    position: absolute;
+    top: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    z-index: 1;
+  }
   .seal-middle { padding: 38px 0 4px 0; }
   .challenge-answer-result {
     padding: 24px 0 4px 0;
