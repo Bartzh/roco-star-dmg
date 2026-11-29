@@ -1130,16 +1130,16 @@ html[lang="en"] .custom-skill-input { font-size: 0.86rem; letter-spacing: 0; }
 .seal-top {
   flex: 1 1 0;
   min-height: 220px;
-  padding: 8px 0 4px;
+  padding: 0 0 30px;
 }
 .seal-middle {
   flex: 0 0 auto;
-  padding: 6px 0 8px;
+  padding: 0px 0 24px;
 }
 .result-bottom {
   flex: 1 1 0;
   min-height: 240px;
-  padding: 4px 0 8px;
+  padding: 0 0 8px;
 }
 .seal-label {
   font-size: 0.75rem;
@@ -1157,7 +1157,7 @@ html[lang="en"] .custom-skill-input { font-size: 0.86rem; letter-spacing: 0; }
   justify-content: center;
   width: 30px;
   height: 22px;
-  margin-bottom: 4px;
+  margin-bottom: 12px;
   padding: 0;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.12);
