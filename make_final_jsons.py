@@ -27,6 +27,8 @@ with open('datas/intermediate/rocopedia/traits_en.json', 'r', encoding='utf-8') 
 traits_en_dict = {trait['slug']: trait for trait in traits_en}
 with open('datas/intermediate/rocopedia_links.json', 'r', encoding='utf-8') as f:
     rocopedia_links = json.load(f)
+with open('datas/intermediate/s5/others.json', 'r', encoding='utf-8') as f:
+    s5_others = json.load(f)
 
 
 # ============================================================
@@ -168,6 +170,10 @@ for pet_id, pet_info in core.items():
     if not skills:
         no_skills.append(pet_id)
         continue
+    # 超能阿布限制同阿布
+    if s5_bans := s5_others['RankedSkillBans']['by_pet'].get(pet_id if pet_id != 'pet_000714' else 'pet_000710'):
+        s5_ban_names = [id_to_final_name[ban] for ban in s5_bans]
+        skills = [skill for skill in skills if skill not in s5_ban_names]
     name = pet_info['title']
     pinyin_full, pinyin_initials = make_search_keys(name)
     sprites[name] = {
